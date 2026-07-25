@@ -7,6 +7,7 @@ cents, so the numbers are exact.
 
 from __future__ import annotations
 
+from shopcart.discounts import bulk_unit_price
 from shopcart.models import Cart, CartItem
 
 # Flat sales-tax rate applied to the subtotal, expressed in basis points
@@ -15,8 +16,9 @@ TAX_RATE_BPS = 825
 
 
 def line_total(item: CartItem) -> int:
-    """Price of a single cart line: unit price times quantity, in cents."""
-    return item.product.price_cents * item.quantity
+    """Price of a single cart line, in cents (after any bulk discount)."""
+    unit_price = bulk_unit_price(item.product.price_cents, item.quantity)
+    return unit_price * item.quantity
 
 
 def subtotal(cart: Cart) -> int:
