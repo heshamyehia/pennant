@@ -59,6 +59,17 @@ print(order.total_cents, order.paid)   # 5681 True
 All money is handled in **integer cents**, so there are no floating-point
 rounding surprises.
 
+### Bulk pricing
+
+Buy **3 or more** of the same item and each unit is **10% off** that line
+(`discounts.py`). Two shirts cost full price; three get the discount:
+
+```bash
+python -m shopcart.cli checkout --catalog examples/catalog.json --item TSHIRT:3
+#   3 x Cotton T-Shirt  $53.97   # 10% off each unit
+#   subtotal  $53.97
+```
+
 ## Layout
 
 | Module | Responsibility |

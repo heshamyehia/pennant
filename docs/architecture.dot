@@ -1,0 +1,43 @@
+digraph architecture {
+  graph [rankdir=TB, compound=true, clusterrank=local, bgcolor="white", fontname="Helvetica", labelloc=t, label="Architecture — PR changed files (1-hop call graph)"];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  // ── callers (what calls the changed code) ──
+  "n1_tests_test_discounts_test_no_discount_below_threshold" [label="test_no_discount_below_threshold()", shape=box, style="filled,rounded,dashed", fillcolor="#EDEDED", color="#BBBBBB", fontcolor="#333333", tooltip="tests.test_discounts.test_no_discount_below_threshold"];
+  "n2_shopcart_checkout__build_lines" [label="_build_lines()", shape=box, style="filled,rounded,dashed", fillcolor="#EDEDED", color="#BBBBBB", fontcolor="#333333", tooltip="shopcart.checkout._build_lines"];
+  "n3_tests_test_checkout_test_subtotal_and_tax" [label="test_subtotal_and_tax()", shape=box, style="filled,rounded,dashed", fillcolor="#EDEDED", color="#BBBBBB", fontcolor="#333333", tooltip="tests.test_checkout.test_subtotal_and_tax"];
+  "n4_shopcart_checkout_checkout" [label="checkout()", shape=box, style="filled,rounded,dashed", fillcolor="#EDEDED", color="#BBBBBB", fontcolor="#333333", tooltip="shopcart.checkout.checkout"];
+  subgraph "cluster_0" {
+    label="shopcart/discounts.py"; style="rounded"; color="#CCCCCC"; fontname="Helvetica"; fontsize=11;
+    "n5_shopcart_discounts_bulk_unit_price" [label="bulk_unit_price()", shape=box, style="filled,rounded", fillcolor="#E8A33D", color="#444444", fontcolor="#000000", tooltip="shopcart.discounts.bulk_unit_price"];
+  }
+  subgraph "cluster_1" {
+    label="shopcart/pricing.py"; style="rounded"; color="#CCCCCC"; fontname="Helvetica"; fontsize=11;
+    "n6_shopcart_pricing_line_total" [label="line_total()", shape=box, style="filled,rounded", fillcolor="#E8A33D", color="#444444", fontcolor="#000000", tooltip="shopcart.pricing.line_total"];
+    "n7_shopcart_pricing_subtotal" [label="subtotal()", shape=box, style="filled,rounded", fillcolor="#E8A33D", color="#444444", fontcolor="#000000", tooltip="shopcart.pricing.subtotal"];
+    "n8_shopcart_pricing_tax" [label="tax()", shape=box, style="filled,rounded", fillcolor="#E8A33D", color="#444444", fontcolor="#000000", tooltip="shopcart.pricing.tax"];
+    "n9_shopcart_pricing_price_cart" [label="price_cart()", shape=box, style="filled,rounded", fillcolor="#E8A33D", color="#444444", fontcolor="#000000", tooltip="shopcart.pricing.price_cart"];
+  }
+  // ── edges ──
+  "n6_shopcart_pricing_line_total" -> "n5_shopcart_discounts_bulk_unit_price" [color="#E8A33D", penwidth=2.0, label="bulk_unit_price", fontcolor="#E8A33D"];
+  "n1_tests_test_discounts_test_no_discount_below_threshold" -> "n5_shopcart_discounts_bulk_unit_price" [color="#E8A33D", penwidth=2.0, label="bulk_unit_price", fontcolor="#E8A33D"];
+  "n7_shopcart_pricing_subtotal" -> "n6_shopcart_pricing_line_total" [color="#E8A33D", penwidth=2.0];
+  "n2_shopcart_checkout__build_lines" -> "n6_shopcart_pricing_line_total" [color="#E8A33D", penwidth=2.0, label="line_total", fontcolor="#E8A33D"];
+  "n9_shopcart_pricing_price_cart" -> "n7_shopcart_pricing_subtotal" [color="#E8A33D", penwidth=2.0];
+  "n3_tests_test_checkout_test_subtotal_and_tax" -> "n7_shopcart_pricing_subtotal" [color="#E8A33D", penwidth=2.0, label="subtotal", fontcolor="#E8A33D"];
+  "n9_shopcart_pricing_price_cart" -> "n8_shopcart_pricing_tax" [color="#E8A33D", penwidth=2.0];
+  "n3_tests_test_checkout_test_subtotal_and_tax" -> "n8_shopcart_pricing_tax" [color="#E8A33D", penwidth=2.0, label="tax", fontcolor="#E8A33D"];
+  "n4_shopcart_checkout_checkout" -> "n9_shopcart_pricing_price_cart" [color="#E8A33D", penwidth=2.0, label="price_cart", fontcolor="#E8A33D"];
+  "more_in_n5_shopcart_discounts_bulk_unit_price" [label="+1 more", shape=note, style="filled,dashed", fillcolor="#F7F7F7", color="#BBBBBB", fontcolor="#777777", fontsize=8];
+  "more_in_n5_shopcart_discounts_bulk_unit_price" -> "n5_shopcart_discounts_bulk_unit_price" [color="#BBBBBB", style=dashed, arrowsize=0.6];
+  "more_in_n6_shopcart_pricing_line_total" [label="+1 more", shape=note, style="filled,dashed", fillcolor="#F7F7F7", color="#BBBBBB", fontcolor="#777777", fontsize=8];
+  "more_in_n6_shopcart_pricing_line_total" -> "n6_shopcart_pricing_line_total" [color="#BBBBBB", style=dashed, arrowsize=0.6];
+  legend [shape=plaintext, label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#E8A33D">changed function</td></tr>
+      <tr><td bgcolor="#F3D19E">changed class</td></tr>
+      <tr><td bgcolor="#EDEDED">caller / callee (1-hop)</td></tr>
+      <tr><td><font color="#E8A33D">&#9472;&#9472;</font> new call edge</td></tr>
+      <tr><td><font color="#9AA0A6">&#9472;&#9472;</font> existing call edge</td></tr>
+    </table>>];
+}
