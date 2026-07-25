@@ -1,0 +1,8 @@
+{
+  "products": [
+    { "sku": "TSHIRT", "name": "Cotton T-Shirt", "price_cents": 1999 },
+    { "sku": "MUG",    "name": "Ceramic Mug",    "price_cents": 1250 },
+    { "sku": "CAP",    "name": "Baseball Cap",   "price_cents": 1500 },
+    { "sku": "TOTE",   "name": "Canvas Tote Bag", "price_cents": 899 }
+  ]
+}
